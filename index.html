@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Data Explorer Lab</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eef3f8;
+      padding: 20px;
+    }
+
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    input {
+      padding: 8px;
+      width: 250px;
+    }
+
+    button {
+      padding: 8px 12px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .bar {
+      height: 20px;
+      background: #3498db;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>📊 Data Explorer Lab</h1>
+<p>Masukkan data, lalu eksplorasi analisisnya!</p>
+
+<div class="box">
+  <input type="text" id="dataInput" placeholder="contoh: 10,20,30,40">
+  <button onclick="analisisData()">Analisis</button>
+
+  <h3>Hasil:</h3>
+  <p id="mean"></p>
+  <p id="outlier"></p>
+
+  <h3>Visualisasi:</h3>
+  <div id="chart"></div>
+</div>
+
+<script>
+function analisisData() {
+  let input = document.getElementById("dataInput").value;
+  let data = input.split(",").map(Number);
+
+  // Hitung mean
+  let total = data.reduce((a, b) => a + b, 0);
+  let mean = total / data.length;
+
+  document.getElementById("mean").innerHTML = "Mean: " + mean.toFixed(2);
+
+  // Cari outlier sederhana
+  let outlier = data.find(x => x > mean * 1.5);
+  document.getElementById("outlier").innerHTML = outlier 
+    ? "Outlier terdeteksi: " + outlier 
+    : "Tidak ada outlier";
+
+  // Chart sederhana
+  let chart = document.getElementById("chart");
+  chart.innerHTML = "";
+
+  data.forEach(val => {
+    let bar = document.createElement("div");
+    bar.className = "bar";
+    bar.style.width = (val * 5) + "px";
+    bar.innerHTML = val;
+    chart.appendChild(bar);
+  });
+}
+</script>
+
+</body>
+</html>
